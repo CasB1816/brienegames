@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>More games — Briene Games</title>
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    .game { border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; margin: 14px 0; }
+    .game h2 { margin: 0 0 4px; }
+    .game p { margin: 0 0 12px; color: var(--muted); }
+    .stores a { display: inline-block; margin: 0 8px 6px 0; padding: 8px 14px; border-radius: 8px;
+                background: var(--accent); color: var(--bg); text-decoration: none; font-weight: 600; }
+    .soon { font-weight: 600; color: var(--muted); }
+  </style>
+</head>
+<body>
+<main>
+  <h1>More games</h1>
+  <p class="meta">Small mobile games by Briene Games.</p>
+
+  <!--
+    Deze pagina opent vanuit de knop "More games" in de apps (…/more-games/?from=reaction-tap).
+    Een nieuwe game toevoegen of de volgorde aanpassen kan hier, zonder update van de apps.
+    data-ios = Apple ID uit App Store Connect (leeg = nog niet in de App Store).
+  -->
+  <div id="list">
+    <section class="game" data-id="tabletop-kingdoms">
+      <h2>Tabletop Kingdoms</h2>
+      <p>Turn-based strategy on a tabletop board. Build, recruit and conquer, offline.</p>
+      <div class="soon">Coming soon</div>
+    </section>
+
+    <section class="game" data-id="reaction-tap" data-android="com.brienegames.reactiontap" data-ios="6843443955">
+      <h2>Reaction Tap</h2>
+      <p>A quick memory game: remember the tiles and tap them back.</p>
+      <div class="stores"></div>
+    </section>
+
+    <section class="game" data-id="planet-factory-idle" data-android="com.brienegames.planetfactoryidle" data-ios="">
+      <h2>Planet Factory Idle</h2>
+      <p>Build factories across planets and grow your production, even while you're away.</p>
+      <div class="stores"></div>
+    </section>
+  </div>
+
+  <footer>Contact: <a href="mailto:groundworkcode@outlook.com">groundworkcode@outlook.com</a></footer>
+</main>
+<script>
+  (function () {
+    var from = new URLSearchParams(location.search).get("from");
+    var ua = navigator.userAgent;
+    var isIos = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+    var isAndroid = /Android/.test(ua);
+
+    document.querySelectorAll(".game").forEach(function (game) {
+      if (game.dataset.id === from) { game.remove(); return; } // de game waar je vandaan komt niet tonen
+      var stores = game.querySelector(".stores");
+      if (!stores) return;
+      var android = game.dataset.android, ios = game.dataset.ios;
+      var links = [];
+      if (android && !isIos) links.push(["Google Play", "https://play.google.com/store/apps/details?id=" + android]);
+      if (ios && !isAndroid) links.push(["App Store", "https://apps.apple.com/app/id" + ios]);
+      if (!links.length) { game.remove(); return; } // niet beschikbaar op dit toestel
+      links.forEach(function (l) {
+        var a = document.createElement("a");
+        a.href = l[1]; a.textContent = l[0];
+        stores.appendChild(a);
+      });
+    });
+  })();
+</script>
+</body>
+</html>
